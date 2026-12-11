@@ -514,10 +514,10 @@ def collect(
             if not re.fullmatch(
                 r"[A-Za-z0-9_-]+", board_token
             ):
-                run.errors.append({
+                run.errors = run.errors + [{
                     "board": board_token,
                     "error": "Invalid board token",
-                })
+                }]
                 continue
 
             print(f"\nFetching board: {board_token}")
@@ -581,10 +581,10 @@ def collect(
 
                 db.rollback()
 
-                run.errors.append({
+                run.errors = run.errors + [{
                     "board": board_token,
                     "error": str(exc),
-                })
+                }]
 
                 print(
                     f"  ERROR fetching {board_token}: {exc}",
